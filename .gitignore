@@ -1,0 +1,5 @@
+rewrite2026/
+build/
+*.o
+a.out
+core

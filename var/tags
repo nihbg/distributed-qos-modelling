@@ -1,0 +1,19 @@
+timetype	event2.c	10
+print	event2.c	/^	void print() $/
+event	event2.c	/^	event() $/
+event	event2.c	/^class event$/
+eventarray	event2.c	/^	eventarray(long int NEventsInArray)$/
+print	event2.c	/^	void print(void)$/
+printenga	event2.c	/^	void printenga(void)$/
+printfree	event2.c	/^	void printfree(void)$/
+MAXEVENTSCHUNKED	event2.c	98
+chunk	event2.c	/^	void chunk(long int ch)$/
+eventarray	event2.c	/^class eventarray$/
+recalc	event2.c	/^	event * recalc(timetype,void *,eventproc * ){ cout<<"recalc()"; exit(0); };$/
+eventproc	event2.c	/^	eventproc( eventarray *e) { eap=e; };$/
+eventproc	event2.c	/^class eventproc$/
+rechain	event2.c	/^event * eventproc::rechain(event *p)$/
+chain	event2.c	/^event * eventproc::chain(timetype t,void *d ,eventproc *evpr)$/
+remove	event2.c	/^event * eventproc::remove(event *p)$/
+happen	event2.c	/^event * eventproc::happen(void)$/
+main	event2.c	/^main() $/

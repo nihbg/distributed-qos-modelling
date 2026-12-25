@@ -1,0 +1,8 @@
+rm ~/Diploma/*/core
+rm ~/Diploma/*/a.out
+rm ~/Diploma/*/*.o
+rm ~/Diploma/*/*.e
+rm ~/Diploma/*/*.ESV
+
+zip -r /dos_f/diplbckp /home/nsh/Diploma -x a.out core *.e *.o
+ll /dos_f/diplbckp.zip

@@ -1,0 +1,4 @@
+#include "dobj.h"
+
+main(){};
+   

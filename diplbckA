@@ -1,0 +1,7 @@
+mount /dev/fd0
+mv /mnt/floppy/dipl.zip /mnt/floppy/dipl.bak
+zip -r /mnt/floppy/dipl /home/nsh/Diploma -x a.out core
+ll /mnt/floppy/dipl.bak
+ll /mnt/floppy/dipl.zip
+umount /dev/fd0
+

@@ -1,0 +1,6 @@
+plot 'N12tmp.txt' title "(300)" with linespoints , 'N14tmp.txt' title "(400)" with linespoints, 'N13tmp.txt' title "(600)" with linespoints 
+pause -1 "Hit Enter to continue ..."
+plot 'N12Dtmp.txt' title "D(300)" with linespoints , 'N14Dtmp.txt' title "D(400)" with linespoints, 'N13Dtmp.txt' title "D(600)" with linespoints
+pause -1 "Hit Enter to continue ..."
+quit
+

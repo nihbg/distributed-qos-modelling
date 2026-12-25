@@ -1,0 +1,4 @@
+plot '< cut -f1,4 -d" " zmf.txt' with lines,'< cut -f1,3 -d" " zmf.txt' with lines,'< cut -f1,2 -d" " zmf.txt' with lines
+pause -1 "Hit Enter to continue..."
+quit
+

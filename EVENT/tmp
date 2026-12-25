@@ -1,0 +1,25 @@
+
+client: Enter x : 
+; status set to NOK
+printsinx: ok!=OK
+Engaged event chain:
+event::print:{this,prev,next,time,data,proc}={0xbffffa58,0xbffffa58,0xbffffa58,0,(nil),(nil)}
+{
+};
+printsinx: ok!=OK
+Engaged event chain:
+event::print:{this,prev,next,time,data,proc}={0xbffffa58,0x804f158,0x804f158,0,(nil),(nil)}
+{
+event::print:{this,prev,next,time,data,proc}={0x804f158,0xbffffa58,0xbffffa58,0.1,(nil),0x804b1dc}
+};
+printsinx: ok!=OK
+Engaged event chain:
+event::print:{this,prev,next,time,data,proc}={0xbffffa58,0x804f170,0x804f170,0.1,(nil),(nil)}
+{
+event::print:{this,prev,next,time,data,proc}={0x804f170,0xbffffa58,0xbffffa58,0.2,(nil),0x804b1c8}
+};
+sin(0.5)=0.479426
+Engaged event chain:
+event::print:{this,prev,next,time,data,proc}={0xbffffa58,0xbffffa58,0xbffffa58,0.2,(nil),(nil)}
+{
+};

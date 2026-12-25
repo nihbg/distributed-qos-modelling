@@ -1,0 +1,21 @@
+
+timetype             def      12  event.h        #define timetype double
+eventproc            tag      18  event.h        class eventproc
+onhappen             func     26  event.h        onhappen (void)
+eventproc            func     30  event.h        eventproc: :eventproc (void)
+event                tag      35  event.h        class event
+event                func     46  event.h        event::event ()
+print                func     54  event.h        void event::print ()
+recalc               func     81  event.h        event *eventarray::recalc (timetype, void *, eventproc *)
+eventarray           tag      63  event.h        class eventarray
+now                  func     89  event.h        timetype eventarray::now (void)
+eventarray           func     94  event.h        eventarray::eventarray (long int NEventsInArray)
+print                func    127  event.h        void eventarray::print (void)
+printenga            func    141  event.h        void eventarray::printenga (void)
+printfree            func    153  event.h        void eventarray::printfree (void)
+MAXEVENTSCHUNKED     def     165  event.h        #define MAXEVENTSCHUNKED 10000
+chunk                func    167  event.h        void eventarray::chunk (long int ch)
+rechain              func    197  event.h        event *eventarray::rechain (event * p)
+chain                func    232  event.h        event *eventarray::chain (timetype t, void *d, eventproc * evpr)
+remove               func    249  event.h        event *eventarray::remove (event * p)
+happen               func    271  event.h        event *eventarray::happen (void)

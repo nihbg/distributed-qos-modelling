@@ -1,0 +1,367 @@
+/* 98.08.12, NSH*/
+/* a profile of the chat service. the profile will be used to make the*/
+/* distributed model*/
+
+/**/
+
+#include <stdlib.h>
+#include <iostream.h>
+
+/* exceptions*/
+enum chatexcept 
+{
+	no_except,
+	noroomsavailable,
+	useralreadyin,
+	nomoreusersallowed,
+	useralreadyinroom,
+	nosuchuser,
+	nosuchroom,
+	other
+};
+
+/* chat service*/
+
+/***************/
+class roomT;
+class consoleT;
+class partyT;
+class retailerT;
+class chatserviceT;
+
+class retailerT
+{
+public:
+partyT *party;
+retailerT(partyT * party_);
+};
+
+retailerT::retailerT(partyT * party_)
+{
+};
+
+/***************/
+
+
+
+enum consoleexcept {no_excp, responsetimeout};
+
+class consoleT
+{
+	public:
+	char * getstring(void) throw (consoleexcept);
+	void displaystring(char *string) throw (consoleexcept);
+	char * getchar(void) throw (consoleexcept);
+	void displaychar(char *string) throw (consoleexcept);
+	consoleT(void);
+};
+
+consoleT::consoleT(void)
+{
+};
+
+char * consoleT::getstring(void) throw (consoleexcept)
+{
+};
+
+void consoleT::displaystring(char *string) throw (consoleexcept)
+{
+};
+
+char * consoleT::getchar(void) throw (consoleexcept)
+{
+};
+
+void consoleT::displaychar(char *string) throw (consoleexcept)
+{
+};
+
+class partyT
+{
+/* a class of any of the parties in the chat service*/
+	public:
+	consoleT console;
+	void receivemessagefrom( roomT *room, partyT *sender, char * message);
+	void receivemessage( roomT *room, partyT *senderparty, char * message);
+	void sendmessageto( roomT *room, partyT *receiver, char * message);
+	void sendmessage( roomT *room, char *message);
+}; 
+
+void partyT::receivemessagefrom( roomT *room, partyT *sender, char * message)
+{
+};
+void partyT::receivemessage( roomT *room, partyT *senderparty, char * message)
+{
+};
+void partyT::sendmessageto( roomT *room, partyT *receiver, char * message)
+{
+};
+void partyT::sendmessage( roomT *room, char *message)
+{
+};
+
+
+
+class roomT
+{
+	public:
+	partyT **users;
+		/* an array with pointers to the users of the room*/
+		/* no user is zero-pointer user*/
+	void adduser(partyT *user) throw (chatexcept);
+		/* adds a user to the array of users of the room*/
+		/* throws exception if the pointer already exists*/
+		/* or if max number of users is to be exceeded*/
+	void deleteuser(partyT *user) throw (chatexcept);
+		/* deletes a user from the array with users*/
+		/* by assigning a null pointer to its seed*/
+		/* throws an exception if user does not exist*/
+	roomT(char * roomtopic, partyT *superuser, retailerT *retailer,
+		int MaxNUsers_) throw (chatexcept);
+		/* constructor; creates a new room with the properties passed*/
+		/* as parameters*/
+		/* throws an exception on not-succeeded*/
+	char * topic;
+		/* topic of the room*/
+		/* rooms are distinguished by the pointer (address), not the topic*/
+	int MaxNUsers;
+		/* maximum number of users in the room. includes the superuser.*/
+		/* no sense to be 0*/
+	int NUsers;
+		/* actual current number of users in the room. includes the superuser*/
+		/* a problem t obe solved is if the superuser can be not present*/
+	void broadcastmessage(partyT *senderparty, char *message) throw (chatexcept);
+		/* sends a message to all parties on behalf of one party*/
+		/* throws exception on communication error*/
+	void sendprivatemessage(partyT *senderparty, char * message, partyT *receiverparty)
+		throw (chatexcept);
+		/* sends a private message to a particular receiver party*/
+		/* throws exception on communication error*/
+	void sendmessage(partyT *senderparty, char *message, partyT *receiverparty)
+		throw (chatexcept);
+		/* sends a message to a receiver party*/
+		/* throws an exception on communication error*/
+	void getmessagehistory(partyT *party) throw (chatexcept);
+		/* sends message history to the console of the party*/
+		/* throws an exception on communication error*/
+	char **messagehistory;
+		/* message history to be sent on demand*/
+	partyT * superuser;
+	retailerT * retailer;
+}; /* roomT*/
+
+void roomT::adduser(partyT *user) throw (chatexcept)
+{
+	int i,b;
+	chatexcept e;
+	for(i=0; i<=MaxNUsers; i++)
+		if(users[i]==user) throw e=useralreadyinroom;
+	for(i=(user==superuser?0:1),b=0; i<=MaxNUsers; i++)
+		if(users[i]=NULL)
+		{
+			b=1;
+			break;
+		};
+	if(b==0) throw e=nomoreusersallowed;
+	users[i]=user;
+};
+
+void roomT::deleteuser(partyT *user) throw (chatexcept)
+{
+	int i,b;
+	chatexcept e;
+	for(i=0,b=0; i<=MaxNUsers; i++)
+		if(users[i]==user)
+		{
+			b=1;
+			break;
+		};
+	if (b==0) throw e=nosuchuser;
+	users[i]=NULL;
+};
+
+roomT::roomT(char * roomtopic, partyT *superuser_, retailerT *retailer_,
+	int MaxNUsers_) throw (chatexcept)
+{
+	topic = roomtopic;
+	superuser = superuser_;
+	retailer = retailer_;
+	MaxNUsers = MaxNUsers_;
+	users = new (partyT *) [MaxNUsers+1];
+	for(int i=0; i++; i<=MaxNUsers) users[i]=NULL;
+	NUsers=0;
+};
+
+void roomT::broadcastmessage(partyT *senderparty, char *message) 
+	throw (chatexcept)
+{
+	for(int i=0; i++; i<=MaxNUsers)
+	{
+		/* on this line add to message history*/
+		if(users[i]!=NULL)
+			users[i]->receivemessage(this,senderparty,message);
+	};
+};
+
+void roomT::sendprivatemessage(partyT *senderparty, char* message, partyT *receiverparty)
+	throw (chatexcept)
+{
+	int i,b;
+	chatexcept e;
+	for(i=0,b=0; i<=MaxNUsers; i++)
+		if(users[i]=receiverparty)
+		{
+			b=1;
+			break;
+		};
+	if(b==0) throw e=nosuchuser;
+	users[i]->receivemessagefrom(this,senderparty,message);
+};
+
+void roomT::sendmessage(partyT * senderparty, char *message,
+	partyT *receiverparty)
+	throw (chatexcept)
+{
+	int i,b;
+	chatexcept e;
+	for(i=0, b=0; i<=MaxNUsers; i++)
+		if(users[i]==receiverparty)
+		{
+			b=1;
+			break;
+		};
+	if (b==0) throw e=nosuchuser;
+	receiverparty->receivemessage(this,senderparty,message);
+};
+
+void roomT::getmessagehistory(partyT *party) throw (chatexcept)
+{
+
+};
+
+class chatserviceT
+{
+	public:
+		/* in the beginning all the properties will be public*/
+	roomT ** rooms;
+		/* and array with the rooms available*/
+		/* empty room pointer is a null pointer*/
+	roomT * addroom(char * roomtopic, partyT *superuser, int MaxNUser) throw (chatexcept);
+		/* adds a room to the existing array of rooms*/
+		/* returns the pointer to the room. pointer is used as a unique*/
+		/* identifier (something like an address)*/
+		/*	throws exception for NRooms >= MaxNRooms*/
+	void deleteroom(roomT *room_to_delete) throw(chatexcept);
+		/* deletes a room from the room * array*/
+		/* throws exception for a room with pointer not existing in the array*/
+	chatserviceT(retailerT *retailer, int MaxNPart, int MaxNSubscribers)
+		throw (chatexcept);
+		/* constructor*/
+		/* initialise the service. Adds properties as retailer (its address)*/
+		/* and the maximum number of rooms*/
+		/* throws an exception if failed to initialize the service*/
+	~chatserviceT(void);
+		/* destructor*/
+		/* release the memory used by the service*/
+	void stopservice();
+		/* stops the service*/
+	void listrooms(partyT *requestor);
+		/* lists the rooms available on the console of the requestor*/
+	partyT ** subscribers;
+		/* an array with pointers to subscribers*/
+	int MaxNSubscribers;
+	int NSubscribers;
+	int MaxNRooms;
+	int NRooms;
+	void addsubscriber(partyT *subscriber) throw (chatexcept);
+		/*	adds a subscriber to the subscriber array*/
+		/* throws an exception if subscriber already exists or*/
+		/* if maximum number of subscribers is to be exceeded*/
+	void deletesubscriber(partyT *subscriber) throw (chatexcept);
+		/* deletes a subscriber from the subscriber array*/
+		/* throws an exception if the party is not found to be a*/
+		/* subscriber*/
+	retailerT *retailer;
+		/* the retailer of the service*/
+};
+
+roomT * chatserviceT::addroom(char * roomtopic, partyT *superuser,
+	int MaxNPart)
+	throw (chatexcept)
+{
+	int i;
+	int b;
+	chatexcept excpt=noroomsavailable;
+	for(i=1,b=0; i<=MaxNRooms; i++) if (rooms[i]==NULL) { b=1; break;};
+	if (b==0) throw excpt;
+	rooms[i] = new roomT(roomtopic,superuser,retailer,MaxNPart);
+	return rooms[i];
+};
+
+void chatserviceT::deleteroom(roomT *room_to_delete) throw(chatexcept)
+{
+	int i,b;
+	chatexcept e;
+	for(i=1,b=0; i<=MaxNRooms; i++)
+		if(rooms[i]==room_to_delete)
+		{
+			b=1;
+			break;
+		};
+	if (b==0) throw e=nosuchroom;
+	rooms[i]=NULL;
+};
+
+chatserviceT::chatserviceT(retailerT *retailer, int MaxNRooms,
+	int MaxNSubscribers)
+	throw (chatexcept)
+{
+	int i;
+	this->retailer=retailer;
+	this->MaxNRooms=MaxNRooms;
+	this->NRooms=0;
+	rooms=new roomT * [MaxNRooms+1];
+	for(i=0; i<=MaxNRooms; i++) rooms[i]=NULL;
+	this->MaxNSubscribers=MaxNSubscribers;
+	this->NSubscribers=0;
+	subscribers = new partyT * [MaxNSubscribers+1];
+	for(i=0; i<=MaxNSubscribers; i++) subscribers[i]=NULL;
+};
+
+chatserviceT::~chatserviceT(void)
+{
+	delete [] rooms;
+	delete [] subscribers;
+};
+void chatserviceT::stopservice()
+{
+};
+
+void chatserviceT::listrooms(partyT *requestor)
+{
+};
+
+void chatserviceT::addsubscriber(partyT *subscriber) throw (chatexcept)
+{
+};
+
+void chatserviceT::deletesubscriber(partyT *subscriber) throw (chatexcept)
+{
+};
+
+
+
+/*******/
+main()
+{
+	partyT party1,party2;
+	retailerT retailer(&party1);
+	chatserviceT *chatservice;
+
+	chatservice= new chatserviceT(&retailer,3,10);
+	
+	delete chatservice;
+};
+/*******/
+
+ÿ
